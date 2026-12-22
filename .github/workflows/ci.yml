@@ -40,7 +40,9 @@ jobs:
       - name: Smoke run (synthetic corpus through prepare, train, evaluate, export)
         run: uv run silentspeak smoke
       - name: Audit dependencies
-        run: uv run pip-audit --skip-editable
+        # CVE-2026-137940 (Pillow ImageMath crash) has no fixed release yet and ImageMath is not used here.
+        # Remove once Pillow ships a fix.
+        run: uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
   web:
     name: Web (TypeScript)
