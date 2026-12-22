@@ -33,10 +33,11 @@ export async function captureClip(
   limit?: number,
 ) {
   await page.waitForFunction(() => window.__silentspeak !== undefined);
-  await page.evaluate(
-    ([clip, mode, n]) => window.__silentspeak?.captureClip(clip, mode as 'camera', n),
-    [id, as, limit] as const,
-  );
+  await page.evaluate(([clip, mode, n]) => window.__silentspeak?.captureClip(clip, mode, n), [
+    id,
+    as,
+    limit,
+  ] as const);
 }
 
 /** Make getUserMedia fail the way a browser does for the given reason. */
