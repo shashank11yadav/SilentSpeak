@@ -30,7 +30,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.9.28,<0.14"]
+requires = ["uv_build>=0.9.28,<0.15"]
 build-backend = "uv_build"
 
 # CPU-only torch on Linux keeps CI installs small; macOS wheels are CPU/MPS already.
