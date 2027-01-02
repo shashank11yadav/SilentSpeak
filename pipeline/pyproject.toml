@@ -6,7 +6,7 @@ requires-python = ">=3.12,<3.13"
 license = "MIT"
 authors = [{ name = "Shashank Yadav" }]
 dependencies = [
-    "mediapipe==1.4.0",
+    "mediapipe==1.5.0",
     "numpy>=2.4",
     "onnx>=1.23.2",
     "onnxruntime>=1.31.0",
@@ -30,7 +30,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.9.28,<0.14"]
+requires = ["uv_build>=0.9.28,<0.15"]
 build-backend = "uv_build"
 
 # CPU-only torch on Linux keeps CI installs small; macOS wheels are CPU/MPS already.
